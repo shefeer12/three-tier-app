@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body>
+    <h1>Student Management System</h1>
+
+    <input id="studentName" placeholder="Enter student name">
+    <button onclick="addStudent()">Add Student</button>
+
+    <h2>Student List</h2>
+    <ul id="students"></ul>
+
+    <script>
+        async function loadStudents() {
+            const response = await fetch('/api/students');
+            const students = await response.json();
+
+            document.getElementById('students').innerHTML =
+                students.map(s => `<li>${s.id} - ${s.name}</li>`).join('');
+        }
+
+        async function addStudent() {
+            const name = document.getElementById('studentName').value;
+
+            await fetch('/api/students', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name: name})
+            });
+
+            document.getElementById('studentName').value = '';
+            loadStudents();
+        }
+
+        loadStudents();
+    </script>
+</body>
+</html>
